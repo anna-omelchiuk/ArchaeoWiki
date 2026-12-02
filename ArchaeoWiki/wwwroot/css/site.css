@@ -1,0 +1,199 @@
+body {
+    --bg: #f7eedb;
+    --panel: #fffaf0;
+    --header: #6e3b17;
+    --text: #3b2a1a;
+    --primary: #8b4a1c;
+    --accent: #d9731f;
+    --danger: #b3362b;
+    --border: #dcc59a;
+}
+
+    body:has(.toolbar.dark) {
+        --bg: #1c140d;
+        --panel: #2a1e14;
+        --header: #3a2414;
+        --text: #f1e4cc;
+        --primary: #e0a96d;
+        --accent: #f08a3c;
+        --danger: #e86452;
+        --border: #4a3624;
+    }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header nav {
+    background: var(--header);
+    border-bottom: 4px solid var(--accent);
+    padding: 12px 24px;
+}
+
+.container-fluid {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header a {
+    color: #f3d9b0;
+    text-decoration: none;
+}
+
+.navbar-brand {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar-toggler {
+    display: none;
+}
+
+.navbar-nav {
+    display: flex;
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body > .container {
+    flex: 1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
+}
+
+    .toolbar .menu {
+        flex: 1;
+    }
+
+        .toolbar .menu a {
+            color: var(--primary);
+            margin-right: 16px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    .toolbar form {
+        margin: 0;
+    }
+
+    .toolbar select,
+    .toolbar button {
+        padding: 5px 10px;
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .toolbar button:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+}
+
+.article {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 4px 16px;
+    margin-bottom: 16px;
+}
+
+.lang-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 4px 16px 14px;
+    margin-bottom: 16px;
+}
+
+    .lang-block h3 {
+        margin: 10px 0 0;
+        color: var(--accent);
+    }
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.input-validation-error {
+    border-color: var(--danger);
+}
+
+.error {
+    display: block;
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 22px;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        background: var(--danger);
+    }
+
+footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 14px;
+    text-align: center;
+}
+
+    footer a {
+        color: var(--accent);
+    }

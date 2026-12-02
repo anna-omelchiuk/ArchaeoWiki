@@ -1,0 +1,48 @@
+﻿@using ArchaeoWiki.Controllers
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<HomeController> localizer
+@model Article
+@{
+    ViewData["Title"] = localizer["AddArticle"];
+}
+
+<partial name="_Toolbar" />
+
+<h1>@localizer["AddArticle"]</h1>
+
+<form asp-action="Add" method="post">
+    <div class="lang-block">
+        <h3>UA</h3>
+        <label>@localizer["Title"]</label>
+        <input asp-for="TitleUk" />
+        <span asp-validation-for="TitleUk" class="error"></span>
+
+        <label>@localizer["Text"]</label>
+        <textarea asp-for="TextUk" rows="3"></textarea>
+        <span asp-validation-for="TextUk" class="error"></span>
+    </div>
+
+    <div class="lang-block">
+        <h3>EN</h3>
+        <label>@localizer["Title"]</label>
+        <input asp-for="TitleEn" />
+        <span asp-validation-for="TitleEn" class="error"></span>
+
+        <label>@localizer["Text"]</label>
+        <textarea asp-for="TextEn" rows="3"></textarea>
+        <span asp-validation-for="TextEn" class="error"></span>
+    </div>
+
+    <div class="lang-block">
+        <h3>DE</h3>
+        <label>@localizer["Title"]</label>
+        <input asp-for="TitleDe" />
+        <span asp-validation-for="TitleDe" class="error"></span>
+
+        <label>@localizer["Text"]</label>
+        <textarea asp-for="TextDe" rows="3"></textarea>
+        <span asp-validation-for="TextDe" class="error"></span>
+    </div>
+
+    <button type="submit" class="btn">@localizer["Save"]</button>
+</form>

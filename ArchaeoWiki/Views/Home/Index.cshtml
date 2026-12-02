@@ -1,0 +1,23 @@
+﻿@using ArchaeoWiki.Controllers
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<HomeController> localizer
+@model List<Article>
+@{
+    ViewData["Title"] = localizer["Home"];
+
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    string culture = requestCulture!.RequestCulture.UICulture.Name;
+}
+
+<partial name="_Toolbar" />
+
+<h1>@localizer["Home"]</h1>
+
+@foreach (var a in Model)
+{
+    <div class="article">
+        <h2>@a.GetTitle(culture)</h2>
+        <p>@a.GetText(culture)</p>
+    </div>
+}

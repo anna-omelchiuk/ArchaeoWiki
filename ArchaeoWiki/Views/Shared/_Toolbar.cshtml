@@ -1,0 +1,35 @@
+﻿@using ArchaeoWiki.Controllers
+@using Microsoft.AspNetCore.Localization
+@using Microsoft.Extensions.Localization
+@using Microsoft.Extensions.Options
+@inject IStringLocalizer<HomeController> localizer
+@inject IOptions<RequestLocalizationOptions> LocOptions
+@{
+    var requestCulture = Context.Features.Get<IRequestCultureFeature>();
+    var cultureItems = LocOptions.Value.SupportedUICultures
+        .Select(c => new SelectListItem { Value = c.Name, Text = c.NativeName })
+        .ToList();
+
+    string theme = Context.Request.Cookies["theme"] == "dark" ? "dark" : "light";
+    string newTheme = theme == "light" ? "dark" : "light";
+    string returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="toolbar @theme">
+    <div class="menu">
+        <a asp-controller="Home" asp-action="Index">@localizer["Home"]</a>
+        <a asp-controller="Home" asp-action="Add">@localizer["AddArticle"]</a>
+    </div>
+
+    <form asp-controller="Home" asp-action="SetLanguage"
+          asp-route-returnUrl="@returnUrl" method="post">
+        <select name="culture" asp-for="@requestCulture.RequestCulture.UICulture.Name"
+                asp-items="cultureItems"></select>
+        <button type="submit">@localizer["Save"]</button>
+    </form>
+
+    <form asp-controller="Home" asp-action="SetTheme"
+          asp-route-returnUrl="@returnUrl" method="post">
+        <button name="theme" value="@newTheme">@localizer["Theme"]</button>
+    </form>
+</div>
